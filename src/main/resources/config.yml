@@ -1,0 +1,154 @@
+# BarrierWalls Plugin Configuration
+# This file contains all barrier wall definitions and global settings
+
+# Global Settings
+enabled: true  # Set to false to disable all walls (but keep them saved)
+tool: minecraft:wooden_axe  # Tool used for selecting wall corners
+debug: false  # Set to true to enable debug console messages (reduces spam when false)
+
+# Anti-Spam Settings
+message_cooldown: 2500  # Milliseconds between messages to same player (2.5 seconds)
+console_cooldown: 8000  # Milliseconds between same console messages (8 seconds)
+
+# Protection Zone Monitoring
+protection_monitoring:
+  check_interval: 8  # Ticks between protection zone checks (0.4 seconds)
+  teleport_cooldown: 3000  # Cooldown between teleports for same player (3 seconds)
+  effect_cooldown: 2000  # Cooldown between visual effects for same player (2 seconds)
+
+# Teleportation Settings
+safe_teleport:
+  min_safe_distance: 6  # Minimum distance to teleport player from barrier (blocks)
+  max_search_distance: 12  # Maximum distance to search for safe location (blocks)
+  search_radius: 8  # Radius to search in all directions as last resort (blocks)
+  vertical_search_range: 7  # Range to search vertically (-2 to +5 blocks)
+  check_ground: true  # Require solid ground below teleport location
+
+# Elytra Flight Settings
+elytra_settings:
+  enable_bounce: true  # Enable elytra bounce physics
+  bounce_strength: 0.6  # Strength of bounce back (0.0 = no bounce, 1.0 = full reverse)
+  high_speed_threshold: 1.5  # Speed threshold for dramatic bounce effects
+  low_speed_threshold: 0.5  # Speed threshold for gentle redirection
+  upward_momentum: 0.4  # Minimum upward momentum after bounce
+  collision_cooldown: 1000  # Milliseconds between elytra collision handling
+  enable_effects: true  # Enable special particle/sound effects for elytra
+  damage_immunity_time: 20  # Ticks of damage immunity after elytra bounce (1 second = 20 ticks)
+
+# Team Bypass System - NEW FEATURE!
+team_bypass:
+  enabled: false  # Enable team-based bypass system (requires scoreboard teams)
+  allowed_teams:  # List of team names that can pass through walls
+    - "admin"     # Example: Players in team "admin" can bypass walls
+    - "staff"     # Example: Players in team "staff" can bypass walls
+    # Add more teams as needed
+    # Teams must exist in the server's scoreboard system
+    # Use /team create <name> to create teams in Minecraft
+    # Use /team join <team> <player> to add players to teams
+    # Use /wall team add <team> to add teams to this bypass list
+
+# Multi-Language Messages Configuration
+# You can customize all messages here. Use & for color codes.
+# Available placeholders: %name%, %x%, %y%, %z%, %count%, %type%, %location%, %reason%, %wall%
+messages:
+  # Player barrier interaction messages
+  barrier_detected: "&c⚠ Barrier detected!"
+  protection_zone: "&6⚠ Protected zone - You have been moved to safety"
+  teleport_blocked: "&c🚫 Teleportation blocked by barrier!"
+  enderpearl_bounced: "&c⚡ Your ender pearl bounced off a barrier!"
+  enderpearl_info: "&7→ Ender pearls bounce off barriers"
+  vehicle_blocked: "&c⚠ You cannot cross this barrier!"
+  projectile_blocked: "&7Your projectile was blocked by a barrier."
+  entity_interaction_blocked: "&cYou cannot interact with entities inside barrier walls!"
+  rideable_removed: "&c⚠ Your rideable entity was removed by a barrier wall!"
+  
+  # Selection and admin messages
+  selection_pos1: "&6✓ First corner selected: &e%x%, %y%, %z%"
+  selection_pos2: "&6✓ Second corner selected: &e%x%, %y%, %z%"
+  selection_cleared: "&7Selections cleared."
+  selection_complete: "&a✓ Selection complete! Use &e/wall create <n> &ato create your wall!"
+  selection_reset: "&6↻ Selection reset. First corner: &e%x%, %y%, %z%"
+  must_select_corners: "&cYou must select TWO corners first!"
+  use_tool_or_commands: "&7Use your &e%tool% &7to select corners, or use &e/wall pos1 &7and &e/wall pos2 &7commands."
+  same_world_required: "&cBoth corners must be in the same world!"
+  creation_failed: "&cFailed to create wall!"
+  
+  wall_created: "&a✓ Wall '&e%name%&a' created successfully!"
+  wall_deleted: "&c✗ Wall '&e%name%&c' deleted!"
+  wall_already_exists: "&cA wall named '&e%name%&c' already exists!"
+  wall_not_found: "&cWall '&e%name%&c' not found!"
+  walls_enabled: "&a✓ Walls enabled!"
+  walls_disabled: "&c✗ Walls disabled!"
+  walls_reloaded: "&a✓ Configuration reloaded! %count% walls loaded."
+  no_permission: "&cYou don't have permission to use this command!"
+  invalid_usage: "&cUsage: %usage%"
+  
+  # Console messages (only shown when debug: true)
+  console:
+    plugin_enabled: "BarrierWalls plugin has been enabled!"
+    plugin_disabled: "BarrierWalls plugin has been disabled!"
+    walls_loaded: "Loaded %count% barrier walls."
+    features_info: "Features: Visual selection, Smart teleport, Entity protection, Anti-spam"
+    entity_removed: "Removed entity %type% at %location%"
+    rideable_removed: "Removed rideable %type% at %location% (reason: %reason%, wall: %wall%)"
+    wall_load_error: "Error loading wall: %error%"
+    config_error: "Configuration error: %error%"
+    emergency_teleport: "Emergency teleport executed for player %player%"
+
+# Wall Definitions
+# Each wall is defined by a name, world, and two corner coordinates
+walls:
+  # Example: Spawn protection barrier
+  spawnBarrier:
+    world: world
+    corner1: 100.0,64.0,100.0
+    corner2: 200.0,80.0,200.0
+  
+  # Example: PvP arena barrier
+  pvpArenaBarrier:
+    world: world
+    corner1: -50.0,50.0,-50.0
+    corner2: 50.0,100.0,50.0
+  
+  # Example: Nether event barrier
+  netherEventBarrier:
+    world: world_nether
+    corner1: -25.0,10.0,-25.0
+    corner2: 25.0,120.0,25.0
+
+# Configuration Notes:
+# ====================
+# enabled: Controls whether walls block movement (true) or allow passage (false)
+# debug: Controls console message spam (set to false for production servers)
+# tool: Any valid Minecraft item (e.g., minecraft:stick, minecraft:golden_axe)
+# message_cooldown: Prevents chat spam by limiting messages to players
+# console_cooldown: Prevents console spam by limiting repeated log messages
+# 
+# Messages:
+# - Use & for color codes (e.g., &c for red, &a for green, &6 for gold)
+# - Use %placeholders% in messages (like %name%, %x%, %y%, %z%, %count%)
+# - Copy and modify message sections for different languages
+# 
+# Walls:
+# - Each wall needs a unique name and must specify:
+#   - world: The world name where the wall exists
+#   - corner1: First corner coordinates as x,y,z
+#   - corner2: Second corner coordinates as x,y,z
+# - Coordinates define a cuboid region between the two corners
+# - Players and entities cannot cross from inside to outside or vice versa
+# - The Y coordinate defines the height range of the barrier
+# - Protection zone extends 2 blocks beyond the defined corners
+# 
+# Smart Teleportation:
+# - System tries to teleport players using configurable distances from barrier
+# - Checks for safe ground and air space before teleporting
+# - Falls back to spawn if no safe location is found
+# - Preserves player's view direction during teleportation
+# 
+# Elytra Settings:
+# - enable_bounce: Set to false to disable elytra physics (uses normal teleport)
+# - bounce_strength: 0.0-1.0, higher = stronger bounce back
+# - speed thresholds: Control when different effects trigger
+# - collision_cooldown: Prevents spam from rapid collisions
+# 
+# Use /wall reload to apply configuration changes without restarting the server

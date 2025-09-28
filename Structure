@@ -1,0 +1,24 @@
+BarrierWalls/
+├── pom.xml
+├── README.md
+├── src/
+│   └── main/
+│       ├── java/
+│       │   └── com/
+│       │       └── yourname/
+│       │           └── barrierwalls/
+│       │               ├── BarrierWallsPlugin.java
+│       │               ├── commands/
+│       │               │   └── WallCommand.java
+│       │               ├── listeners/
+│       │               │   ├── PlayerEventListener.java
+│       │               │   ├── EntityEventListener.java
+│       │               │   ├── VehicleEventListener.java
+│       │               │   └── BlockEventListener.java
+│       │               ├── manager/
+│       │               │   └── WallManager.java
+│       │               └── model/
+│       │                   └── Wall.java
+│       └── resources/
+│           ├── plugin.yml
+│           └── config.yml

@@ -1,0 +1,64 @@
+name: FossWalls
+version: 1.0.0
+main: com.yourname.barrierwalls.BarrierWallsPlugin
+# Version API compatible avec Java 17
+api-version: '1.20'
+description: Create invisible barrier walls to prevent crossing between defined regions
+author: Yotva/Vrcfoss
+website: https://github.com/yourname/BarrierWalls
+
+commands:
+  wall:
+    description: Manage barrier walls
+    usage: |
+      §6BarrierWalls Commands:
+      §e/wall create <n> §7- Create a wall using selected corners
+      §e/wall delete <n> §7- Delete an existing wall
+      §e/wall list §7- List all existing walls
+      §e/wall reload §7- Reload configuration
+      §e/wall toggle §7- Enable/disable all walls
+      §e/wall tool <item> §7- Change selection tool
+      §e/wall pos1 §7- Set first corner of selection
+      §e/wall pos2 §7- Set second corner of selection
+    permission: barrierwalls.admin
+    aliases: [walls, barrier, bw]
+
+permissions:
+  barrierwalls.admin:
+    description: Allows full access to barrier wall management
+    default: op
+    children:
+      barrierwalls.create: true
+      barrierwalls.delete: true
+      barrierwalls.list: true
+      barrierwalls.reload: true
+      barrierwalls.toggle: true
+      barrierwalls.tool: true
+  
+  barrierwalls.create:
+    description: Allows creating new barrier walls
+    default: op
+  
+  barrierwalls.delete:
+    description: Allows deleting existing barrier walls
+    default: op
+  
+  barrierwalls.list:
+    description: Allows listing barrier walls
+    default: op
+  
+  barrierwalls.reload:
+    description: Allows reloading plugin configuration
+    default: op
+  
+  barrierwalls.toggle:
+    description: Allows enabling/disabling walls globally
+    default: op
+  
+  barrierwalls.tool:
+    description: Allows changing the selection tool
+    default: op
+
+depend: []
+softdepend: []
+load: POSTWORLD

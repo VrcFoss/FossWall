@@ -1,0 +1,13 @@
+com\yourname\barrierwalls\listeners\VehicleEventListener.class
+com\yourname\barrierwalls\manager\WallManager$2.class
+com\yourname\barrierwalls\listeners\PlayerEventListener$1.class
+com\yourname\barrierwalls\manager\WallManager$1.class
+com\yourname\barrierwalls\model\Wall.class
+com\yourname\barrierwalls\BarrierWallsPlugin.class
+com\yourname\barrierwalls\listeners\EntityEventListener$1.class
+com\yourname\barrierwalls\listeners\PlayerEventListener$2.class
+com\yourname\barrierwalls\listeners\BlockEventListener.class
+com\yourname\barrierwalls\listeners\PlayerEventListener.class
+com\yourname\barrierwalls\commands\WallCommand.class
+com\yourname\barrierwalls\listeners\EntityEventListener.class
+com\yourname\barrierwalls\manager\WallManager.class
